@@ -32,6 +32,7 @@ fun AppNavigation() {
     )
     val sessionState by sessionCoordinator.sessionState.collectAsState()
     val navigationState by sessionCoordinator.navigationState.collectAsState()
+    val hudSettings by application.settingsRepository.settings.collectAsState()
 
     NavHost(
         navController = navController,
@@ -76,6 +77,7 @@ fun AppNavigation() {
                 navController = navController,
                 sessionState = sessionState,
                 navigationState = navigationState,
+                hudSettings = hudSettings,
                 onStop = { sessionCoordinator.stopNavigation() },
                 onResume = { sessionCoordinator.resume() },
                 onRetry = { sessionCoordinator.retryStart() }
@@ -84,7 +86,12 @@ fun AppNavigation() {
 
         composable<AppRoute.Settings> {
             SettingsScreen(
-                navController = navController
+                navController = navController,
+                settings = hudSettings,
+                onDefaultMirrorModeChange = application.settingsRepository::setDefaultMirrorMode,
+                onMaxBrightnessChange = application.settingsRepository::setMaxBrightnessInHud,
+                onKeepScreenOnChange = application.settingsRepository::setKeepScreenOnInHud,
+                onResetDefaults = application.settingsRepository::resetToDefaults
             )
         }
     }
