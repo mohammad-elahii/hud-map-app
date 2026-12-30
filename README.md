@@ -20,27 +20,27 @@ The images below are best viewed at full page width.
 
 Full-screen dark map, continuous location tracking, POI interactions.
 
-![Home map view](app/readme/intro%201.png)
+![Home map view](app/readme/intro%201.jpg)
 
-![Route preview and search flow](app/readme/intro%202.png)
+![Route preview and search flow](app/readme/intro%202.jpg)
 
 ### Search and route planning
 
 Places SDK autocomplete with debounced suggestions. Route preview with gradient polylines, fastest and alternative route cards, ETA and distance totals.
 
-![Search and route preview](app/readme/intro%203.png)
+![Search and route preview](app/readme/intro%203.jpg)
 
 ### HUD mode
 
 Landscape-only, max-brightness head-up view. Big maneuver arrow, distance, ETA and remaining time. A mirror toggle flips the display horizontally for windshield projection.
 
-![HUD mode](app/readme/intro%204.png)
+![HUD mode](app/readme/intro%204.jpg)
 
 ### Live navigation session
 
 Turn-by-turn guidance feed driven by the Navigation SDK: next maneuver, progress and ETA.
 
-![Live navigation session](app/readme/intro%205.png)
+![Live navigation session](app/readme/intro%205.jpg)
 
 ## Features
 
@@ -246,3 +246,7 @@ app/src/main/java/com/example/hudmapapp/
 2. Reference the ticket in your commit title: `#NN your short description`
 3. Open a PR into `develop` and wait for `Android CI` to pass
 4. Never update `main` directly
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
