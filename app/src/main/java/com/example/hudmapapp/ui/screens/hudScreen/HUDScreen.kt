@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.example.hudmapapp.data.model.Destination
+import com.example.hudmapapp.data.model.HudSettings
 import com.example.hudmapapp.data.model.RoutePreview
 import com.example.hudmapapp.navigation.GuidanceStatus
 import com.example.hudmapapp.navigation.ManeuverInfo
@@ -82,6 +83,7 @@ fun HUDScreen(
     navController: NavController,
     sessionState: NavigationSessionState = NavigationSessionState.Idle,
     navigationState: NavigationState = NavigationState(),
+    hudSettings: HudSettings = HudSettings(),
     onStop: () -> Unit = {},
     onResume: () -> Unit = {},
     onRetry: () -> Unit = {}
@@ -97,25 +99,37 @@ fun HUDScreen(
         }
     }
 
-    DisposableEffect(Unit) {
+    DisposableEffect(hudSettings.maxBrightnessInHud) {
         val window = activity?.window
-        val attrs = window?.attributes
-        attrs?.screenBrightness =
-            android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL
-        if (window != null && attrs != null) {
+        if (hudSettings.maxBrightnessInHud && window != null) {
+            val attrs = window.attributes
+            attrs.screenBrightness =
+                android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL
             window.attributes = attrs
         }
         onDispose {
             val restore = window?.attributes
-            restore?.screenBrightness =
-                android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
             if (window != null && restore != null) {
+                restore.screenBrightness =
+                    android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
                 window.attributes = restore
             }
         }
     }
 
-    var mirrored by remember { mutableStateOf(false) }
+    DisposableEffect(hudSettings.keepScreenOnInHud) {
+        val window = activity?.window
+        if (hudSettings.keepScreenOnInHud) {
+            window?.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+        onDispose {
+            window?.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    var mirrored by remember(hudSettings.defaultMirrorMode) {
+        mutableStateOf(hudSettings.defaultMirrorMode)
+    }
 
     Box(
         modifier = Modifier
