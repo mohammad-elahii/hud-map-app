@@ -160,17 +160,13 @@ class RoutesApiDataSource(
                 if (packageName.isNullOrBlank() || certificateSha1.isNullOrBlank()) {
                     logger.warn(
                         "Routes API identity headers incomplete " +
-                            "package=$packageName certPresent=${!certificateSha1.isNullOrBlank()}"
+                            "packagePresent=${!packageName.isNullOrBlank()} " +
+                            "certPresent=${!certificateSha1.isNullOrBlank()}"
                     )
                 } else {
-                    logger.debug(
-                        "Routes API identity package=$packageName certSha1=$certificateSha1"
-                    )
+                    logger.debug("Routes API identity headers attached")
                 }
-                logger.debug(
-                    "Routes API key len=${apiKey.length} " +
-                        "prefix=${apiKey.take(6)} suffix=${apiKey.takeLast(4)}"
-                )
+                logger.debug("Routes API key configured=${apiKey.isNotBlank()}")
                 connection.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
 
                 val statusCode = connection.responseCode
